@@ -35,6 +35,9 @@ else()
     set(PROFILES 430 spirv)
 endif()
 
+# Where bgfx_shader.sh lives
+FetchContent_GetProperties(bgfx SOURCE_DIR BGFX_SOURCE)
+
 foreach(type VERTEX FRAGMENT)
     string(SUBSTRING ${type} 0 1 initial)
     string(TOLOWER ${initial} initial)
@@ -42,8 +45,9 @@ foreach(type VERTEX FRAGMENT)
         TYPE ${type}
         SHADERS ${CMAKE_SOURCE_DIR}/shaders/${initial}s_triangle.sc
         VARYING_DEF ${CMAKE_SOURCE_DIR}/shaders/varying.def.sc
-        OUTPUT_DIR ${CMAKE_BINARY_DIR}/bin/shaders
+        INCLUDE_DIRS ${BGFX_SOURCE}/src
         PROFILES ${PROFILES}
+        OUTPUT_DIR ${CMAKE_BINARY_DIR}/bin/shaders
         OUT_FILES_VAR ${type}_BINS)
 endforeach()
 
